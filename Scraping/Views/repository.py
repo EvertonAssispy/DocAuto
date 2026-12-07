@@ -7,6 +7,7 @@ from rest_framework import status
 
 from ..serializers import RepositorioSerializer
 from ..services.explorer import explorar
+from ..services.github_api import verificar_repositorio
 
 
 class ExplorarRepositorioView(APIView):
@@ -31,11 +32,23 @@ class ExplorarRepositorioView(APIView):
                 status=status.HTTP_400_BAD_REQUEST
             )
 
+
         usuario, repositorio = partes
+                
+        url = f"https://api.github.com/repos/{usuario}/{repositorio}"
+        
+        print(url)
 
-        api_url = f"https://api.github.com/repos/{usuario}/{repositorio}/contents/"
+ 
+        if verificar_repositorio(url):
+    
+        
+            api_url = f"https://api.github.com/repos/{usuario}/{repositorio}/contents/"
 
-        arquivos = explorar(api_url)
+            arquivos = explorar(api_url)
+        else:
+            return Response(
+                {"erro": "Informe uma URL válida de um repositório GitHub."}, status=status.HTTP_400_BAD_REQUEST)     
 
         return Response({
             "total": len(arquivos),
