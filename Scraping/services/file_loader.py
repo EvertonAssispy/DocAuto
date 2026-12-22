@@ -19,5 +19,5 @@ def loader(arquivos_selecionados):
         lista_pronta.append(nova_lista)
     
     
-    return lista_pronta()
+    return lista_pronta
     

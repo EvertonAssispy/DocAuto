@@ -1,14 +1,25 @@
 import requests
-from config import HEADERS
+from Scraping.config import HEADERS
+
+def verificar_repositorio(path):
+    response = requests.get(path, headers=HEADERS)
+    
+    if response.status_code != 200:
+        return False
+    
+    return True
 
 
-def fazerGet(path):
+
+
+
+
+def fazer_get(path):
 
     response = requests.get(
         path,
         headers=HEADERS
     )
-
     response.raise_for_status()
 
     return response.json()

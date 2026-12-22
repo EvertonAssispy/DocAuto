@@ -17,12 +17,12 @@ def explorar(path):
             arquivos_encontrados.extend(resultado)
 
         elif item["type"] == "file":
-            conteudo = acessar_arquivo(item["download_url"])
+            # conteudo = acessar_arquivo(item["download_url"])
 
             arquivos_encontrados.append({
-                "nome": item["name"],
-                "caminho": item["path"],
-                "conteudo": conteudo
-            })
+                        "nome": item["name"],
+                        "caminho": item["path"],
+                        "download_url": item["download_url"]
+                    })
 
     return arquivos_encontrados
