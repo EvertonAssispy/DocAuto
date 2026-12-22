@@ -1,14 +1,11 @@
-
 from urllib.parse import urlparse
+import uuid
+
+from django.core.cache import cache
 
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
-
-import uuid
-from django.core.cache import cache
-from ..serializers import SelecaoArquivosSerializer
-from ..services.file_selector import seletor
 
 from ..serializers import RepositorioSerializer
 from ..services.explorer import explorar
@@ -37,17 +34,14 @@ class ExplorarRepositorioView(APIView):
                 status=status.HTTP_400_BAD_REQUEST
             )
 
-
         usuario, repositorio = partes
-                
+
         url = f"https://api.github.com/repos/{usuario}/{repositorio}"
-        
+
         print(url)
 
- 
         if verificar_repositorio(url):
-    
-        
+
             api_url = f"https://api.github.com/repos/{usuario}/{repositorio}/contents/"
 
             arquivos = explorar(api_url)
@@ -63,7 +57,7 @@ class ExplorarRepositorioView(APIView):
             prompt_selecao = montar_prompt_selecao(arquivos)
         else:
             return Response(
-                {"erro": "Informe uma URL válida de um repositório GitHub."}, status=status.HTTP_400_BAD_REQUEST)     
+                {"erro": "Informe uma URL válida de um repositório GitHub."}, status=status.HTTP_400_BAD_REQUEST)
 
         return Response({
             "processamento_id": processamento_id,
